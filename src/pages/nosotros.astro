@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { Image } from 'astro:assets';
 import logoTrinidad from '../assets/logo-trinidad.png';
 import showroom from '../assets/showroom.png';
+import sedanRojo from '../assets/sedan-rojo.png';
 // Página «Nosotros»: historia, servicios y por qué elegirnos.
 // Provisional: la historia del negocio se completa con los datos reales del dueño.
 ---
@@ -12,28 +13,30 @@ import showroom from '../assets/showroom.png';
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Nosotros | Concesionario Trinidad</title>
 	</head>
 	<body class="bg-blanco font-texto leading-relaxed text-gris antialiased">
-		<header class="bg-rojo px-6 py-4">
-			<div class="flex flex-wrap items-center justify-between gap-4">
-				<a href="/" class="font-titulo text-2xl font-semibold text-blanco">
+		<header class="bg-rojo">
+			<div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+				<a href="/" class="flex items-center gap-3 font-titulo text-xl font-semibold text-blanco sm:text-2xl">
 					<Image
 						src={logoTrinidad}
 						alt="Logotipo de Concesionario Trinidad"
 						width={160}
-						class="mr-3 inline-block h-10 w-auto align-middle"
+						class="h-10 w-auto"
 					/>
-					Concesionario Trinidad
+					<span>Concesionario Trinidad</span>
 				</a>
 				<nav aria-label="Principal">
 					<ul class="flex flex-wrap gap-x-6 gap-y-2">
 						<li><a href="/" class="text-blanco hover:text-rojo-claro">Inicio</a></li>
 						<li><a href="/vehiculos" class="text-blanco hover:text-rojo-claro">Vehículos</a></li>
 						<li>
-							<a href="/nosotros" aria-current="page" class="font-semibold text-blanco underline">Nosotros</a>
+							<a href="/nosotros" aria-current="page" class="font-semibold text-blanco underline underline-offset-4"
+								>Nosotros</a
+							>
 						</li>
 						<li><a href="/contacto" class="text-blanco hover:text-rojo-claro">Contacto</a></li>
 					</ul>
@@ -41,59 +44,147 @@ import showroom from '../assets/showroom.png';
 			</div>
 		</header>
 
-		<main class="mx-auto max-w-3xl space-y-10 px-6 py-10">
-			<section class="space-y-4">
-				<h1 class="font-titulo text-4xl font-bold text-rojo">Quiénes somos</h1>
-				<p>
-					Concesionario Trinidad es un negocio familiar de la ciudad de Trinidad, Beni, dedicado a la
-					venta de vehículos nuevos y usados. Atendemos a las familias y a los trabajadores de la
-					ciudad desde hace varios años, con la meta de que cada cliente se vaya contento con su auto
-					y con la atención que recibió.
-				</p>
+		<main class="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 md:space-y-20 md:py-16">
+			<section class="grid gap-8 md:grid-cols-2 md:items-center md:gap-10">
+				<div class="space-y-4">
+					<p class="text-sm font-semibold uppercase tracking-wide text-rojo">Desde hace varios años en Trinidad, Beni</p>
+					<h1 class="font-titulo text-4xl font-bold leading-tight text-rojo sm:text-5xl lg:text-6xl">Quiénes somos</h1>
+					<p class="text-lg">
+						Concesionario Trinidad es un negocio familiar de la ciudad de Trinidad, Beni, dedicado a la
+						venta de vehículos nuevos y usados. Atendemos a las familias y a los trabajadores de la
+						ciudad con la meta de que cada cliente se vaya contento con su auto y con la atención que
+						recibió.
+					</p>
+				</div>
 				<Image
 					src={showroom}
 					alt="Fachada iluminada del concesionario con vehículos en exhibición al atardecer"
 					width={640}
-					class="h-auto max-w-full rounded-xl"
+					class="aspect-4/3 w-full rounded-3xl object-cover shadow-xl"
 				/>
 			</section>
 
-			<section class="space-y-4">
-				<h2 class="font-titulo text-2xl font-bold text-rojo">Lo que hacemos</h2>
-				<p>En el concesionario ofrecemos varios servicios pensados para el conductor de Trinidad:</p>
-				<ul class="list-disc space-y-1 pl-6">
-					<li>Venta de vehículos nuevos y usados.</li>
-					<li>Accesorios y repuestos para tu auto.</li>
-					<li>Servicio posventa y asesoría después de la compra.</li>
-					<li>Apoyo con la documentación de la transferencia.</li>
-				</ul>
+			<section class="space-y-6">
+				<div class="max-w-2xl space-y-2">
+					<h2 class="font-titulo text-3xl font-bold text-rojo sm:text-4xl">Lo que hacemos</h2>
+					<p>En el concesionario ofrecemos varios servicios pensados para el conductor de Trinidad:</p>
+				</div>
+				<div class="grid gap-6 sm:grid-cols-2">
+					<article class="rounded-3xl border border-gris/10 p-6">
+						<p class="text-3xl font-bold text-rojo">01</p>
+						<h3 class="mt-2 font-titulo text-xl font-semibold text-gris">Venta de vehículos</h3>
+						<p class="mt-2">Autos nuevos y usados de distintas marcas, revisados antes de la venta.</p>
+					</article>
+					<article class="rounded-3xl border border-gris/10 p-6">
+						<p class="text-3xl font-bold text-rojo">02</p>
+						<h3 class="mt-2 font-titulo text-xl font-semibold text-gris">Accesorios y repuestos</h3>
+						<p class="mt-2">Lo que necesitas para equipar y mantener tu auto en buen estado.</p>
+					</article>
+					<article class="rounded-3xl border border-gris/10 p-6">
+						<p class="text-3xl font-bold text-rojo">03</p>
+						<h3 class="mt-2 font-titulo text-xl font-semibold text-gris">Servicio posventa</h3>
+						<p class="mt-2">Asesoría y acompañamiento después de la compra, cuando nos necesites.</p>
+					</article>
+					<article class="rounded-3xl border border-gris/10 p-6">
+						<p class="text-3xl font-bold text-rojo">04</p>
+						<h3 class="mt-2 font-titulo text-xl font-semibold text-gris">Documentación</h3>
+						<p class="mt-2">Apoyo con la documentación de la transferencia y las formas de pago.</p>
+					</article>
+				</div>
 			</section>
 
-			<section class="space-y-4">
-				<h2 class="font-titulo text-2xl font-bold text-rojo">Por qué comprarnos</h2>
-				<p>
-					Te mostramos cada vehículo como es, sin sorpresas. Nos tomamos el tiempo de explicarte el
-					estado del auto, el kilometraje y las formas de pago, y te acompañamos hasta que tengas las
-					llaves en la mano. Puedes visitarnos en el showroom o escribirnos por teléfono y WhatsApp.
-				</p>
-				<p>
+			<section class="space-y-6">
+				<div class="flex flex-wrap items-end justify-between gap-4">
+					<div class="max-w-2xl space-y-2">
+						<h2 class="font-titulo text-3xl font-bold text-rojo sm:text-4xl">Nuestro showroom en imágenes</h2>
+						<p>El local de exhibición y los vehículos que puedes encontrar cuando nos visitas.</p>
+					</div>
+					<a href="/contacto" class="font-semibold text-rojo hover:text-rojo-oscuro">Visítanos →</a>
+				</div>
+				<div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+					<Image
+						src={showroom}
+						alt="Fachada iluminada del concesionario con vehículos en exhibición"
+						width={400}
+						class="aspect-square w-full rounded-2xl object-cover"
+					/>
+					<Image
+						src={showroom}
+						alt="Vehículos en exhibición junto a la entrada del showroom de Trinidad"
+						width={400}
+						class="aspect-square w-full rounded-2xl object-cover object-left"
+					/>
+					<Image
+						src={sedanRojo}
+						alt="Sedán rojo recién exhibido en el showroom del concesionario"
+						width={400}
+						class="aspect-square w-full rounded-2xl object-cover"
+					/>
+					<Image
+						src={sedanRojo}
+						alt="Detalle de la carrocería del sedán rojo en exhibición"
+						width={400}
+						class="aspect-square w-full rounded-2xl object-cover object-right"
+					/>
+				</div>
+			</section>
+
+			<section class="grid gap-8 md:grid-cols-2 md:items-center md:gap-10">
+				<div class="space-y-4">
+					<h2 class="font-titulo text-3xl font-bold text-rojo sm:text-4xl">Por qué comprarnos</h2>
+					<p>
+						Te mostramos cada vehículo como es, sin sorpresas. Nos tomamos el tiempo de explicarte el
+						estado del auto, el kilometraje y las formas de pago, y te acompañamos hasta que tengas las
+						llaves en la mano.
+					</p>
+					<ul class="list-disc space-y-2 pl-6">
+						<li>Te mostramos el estado real de cada vehículo.</li>
+						<li>Te explicamos las formas de pago con claridad.</li>
+						<li>Te ayudamos con la documentación de la transferencia.</li>
+						<li>Respondemos tus consultas por teléfono y WhatsApp.</li>
+					</ul>
 					<a
 						href="https://wa.me/59170000000"
 						class="inline-block rounded-full bg-rojo px-6 py-3 font-semibold text-blanco hover:bg-rojo-oscuro"
 						>Escríbenos por WhatsApp</a
 					>
-				</p>
+				</div>
+				<div class="grid gap-4 sm:grid-cols-2">
+					<div class="rounded-3xl bg-gris-claro p-6">
+						<h3 class="font-titulo text-xl font-semibold text-rojo">Trato directo</h3>
+						<p class="mt-2 font-semibold text-gris">Hablas con el equipo que te atiende, sin intermediarios.</p>
+					</div>
+					<div class="rounded-3xl bg-gris-claro p-6">
+						<h3 class="font-titulo text-xl font-semibold text-rojo">Precios claros</h3>
+						<p class="mt-2 font-semibold text-gris">Te decimos el precio y el estado real de cada vehículo.</p>
+					</div>
+					<div class="rounded-3xl bg-gris-claro p-6">
+						<h3 class="font-titulo text-xl font-semibold text-rojo">Acompañamiento</h3>
+						<p class="mt-2 font-semibold text-gris">Te ayudamos con la documentación de la transferencia.</p>
+					</div>
+					<div class="rounded-3xl bg-gris-claro p-6">
+						<h3 class="font-titulo text-xl font-semibold text-rojo">Posventa</h3>
+						<p class="mt-2 font-semibold text-gris">Seguimos disponibles después de la compra.</p>
+					</div>
+				</div>
 			</section>
 		</main>
 
 		<footer class="mt-12 bg-gris-claro py-8 text-gris-medio">
-			<div class="mx-auto max-w-3xl px-6">
-				<address>
-					Av. Principal, Trinidad, Beni, Bolivia<br />
-					<a href="tel:+59170000000" class="font-semibold text-rojo hover:text-rojo-oscuro"
-						>Llamar al 700 00000</a
-					>
-				</address>
+			<div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 md:flex-row md:items-start md:justify-between md:gap-8 md:px-6">
+				<div class="space-y-1">
+					<p class="font-titulo text-lg font-semibold text-rojo">Concesionario Trinidad</p>
+					<address class="not-italic">
+						Av. Principal, Trinidad, Beni, Bolivia<br />
+						<a href="tel:+59170000000" class="font-semibold text-rojo hover:text-rojo-oscuro"
+							>Llamar al 700 00000</a
+						>
+					</address>
+				</div>
+				<p class="max-w-sm text-sm">
+					Autos nuevos y usados, accesorios y servicio posventa en Trinidad, Beni. Escríbenos por
+					WhatsApp para conocer la disponibilidad.
+				</p>
 			</div>
 		</footer>
 	</body>
