@@ -1,6 +1,7 @@
 ---
 // La cabecera de todas las páginas. Recibe por props «pagina», la dirección de la
 // página que se está viendo, y marca ese enlace del menú con aria-current="page".
+// En el celular el menú se esconde detrás del botón «Menú».
 import { Image } from 'astro:assets';
 import logoTrinidad from '../assets/logo-trinidad.png';
 
@@ -15,7 +16,7 @@ const enlaces = [
 ---
 
 <header class="bg-rojo">
-	<div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+	<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 px-4 py-4 sm:px-6">
 		<a href="/" class="flex items-center gap-3 font-titulo text-xl font-semibold text-blanco sm:text-2xl">
 			<Image
 				src={logoTrinidad}
@@ -25,8 +26,17 @@ const enlaces = [
 			/>
 			<span>Concesionario Trinidad</span>
 		</a>
-		<nav aria-label="Principal">
-			<ul class="flex flex-wrap gap-x-6 gap-y-2">
+		<button
+			id="boton-menu"
+			type="button"
+			aria-expanded="false"
+			aria-controls="menu-principal"
+			class="rounded-full border-2 border-blanco px-5 py-2 font-semibold text-blanco hover:bg-blanco hover:text-rojo md:hidden"
+		>
+			Menú
+		</button>
+		<nav aria-label="Principal" class="w-full md:w-auto">
+			<ul id="menu-principal" class="hidden pt-3 md:flex md:gap-6 md:pt-0">
 				{
 					enlaces.map((enlace) => (
 						<li>
@@ -34,8 +44,8 @@ const enlaces = [
 								href={enlace.href}
 								aria-current={pagina === enlace.href ? 'page' : undefined}
 								class={pagina === enlace.href
-									? 'font-semibold text-blanco underline underline-offset-4'
-									: 'text-blanco hover:text-rojo-claro'}
+									? 'block py-3 font-semibold text-blanco underline underline-offset-4 md:py-0'
+									: 'block py-3 text-blanco hover:text-rojo-claro md:py-0'}
 							>
 								{enlace.texto}
 							</a>
@@ -46,3 +56,29 @@ const enlaces = [
 		</nav>
 	</div>
 </header>
+
+<script>
+	// El botón y la lista se buscan por su id. El id tiene que ser igual aquí y en el
+	// HTML de arriba; si no, getElementById devuelve null y el menú no funciona.
+	const boton = document.getElementById('boton-menu');
+	const menu = document.getElementById('menu-principal');
+
+	if (boton && menu) {
+		// Al pulsar el botón, el menú se abre si estaba cerrado y se cierra si estaba abierto.
+		// aria-expanded le dice al lector de pantalla si está abierto ("true") o cerrado ("false").
+		boton.addEventListener('click', () => {
+			const abierto = boton.getAttribute('aria-expanded') === 'true';
+			boton.setAttribute('aria-expanded', abierto ? 'false' : 'true');
+			menu.classList.toggle('hidden');
+		});
+
+		// Con el menú abierto, la tecla Escape lo cierra y devuelve el foco al botón.
+		document.addEventListener('keydown', (evento) => {
+			if (evento.key === 'Escape' && boton.getAttribute('aria-expanded') === 'true') {
+				boton.setAttribute('aria-expanded', 'false');
+				menu.classList.add('hidden');
+				boton.focus();
+			}
+		});
+	}
+</script>

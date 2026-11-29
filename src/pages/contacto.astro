@@ -1,6 +1,27 @@
 ---
 import Layout from '../layouts/Layout.astro';
 // Página «Contacto»: WhatsApp, teléfono, horarios y mapa.
+
+// Las preguntas frecuentes. Cada una se pinta abajo con <details> y <summary>, y el
+// navegador la abre y la cierra solo al pulsar la pregunta, sin JavaScript.
+const preguntas = [
+	{
+		pregunta: '¿Cuánto hay que pagar de inicial?',
+		respuesta: 'La inicial es desde el 20 % del precio del vehículo. El resto se paga en cuotas de 12 a 60 meses, según el auto y tu perfil de crédito.',
+	},
+	{
+		pregunta: '¿Puedo probar el auto antes de comprarlo?',
+		respuesta: 'Sí. Escríbenos por WhatsApp para separar una prueba de manejo y trae tu licencia de conducir vigente.',
+	},
+	{
+		pregunta: '¿Qué documentos necesito para la compra?',
+		respuesta: 'Necesitas tu documento de identidad, licencia de conducir y comprobante de domicilio. Te ayudamos con la documentación de la transferencia en el concesionario.',
+	},
+	{
+		pregunta: '¿Los vehículos tienen garantía y servicio posventa?',
+		respuesta: 'Sí. Cada vehículo se revisa antes de la venta y te explicamos la garantía según el modelo. Después de la compra seguimos disponibles para accesorios, repuestos y mantenimiento.',
+	},
+];
 ---
 
 <Layout title="Contacto | Concesionario Trinidad"
@@ -88,5 +109,17 @@ import Layout from '../layouts/Layout.astro';
 						class="h-80 w-full rounded-3xl border-0 md:h-full md:min-h-96"></iframe>
 				</section>
 			</div>
+
+			<section class="mt-16 max-w-3xl space-y-4">
+				<h2 class="font-titulo text-3xl font-semibold text-rojo">Preguntas frecuentes</h2>
+				{
+					preguntas.map((p) => (
+						<details class="rounded-2xl bg-gris-claro shadow-md shadow-gris/10">
+							<summary class="cursor-pointer p-5 font-semibold text-rojo marker:text-rojo hover:text-rojo-oscuro">{p.pregunta}</summary>
+							<p class="px-5 pb-5">{p.respuesta}</p>
+						</details>
+					))
+				}
+			</section>
 		</main>
 </Layout>
