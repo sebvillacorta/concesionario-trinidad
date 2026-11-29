@@ -1,50 +1,15 @@
 ---
-import '../styles/global.css';
 import { Image } from 'astro:assets';
-import logoTrinidad from '../assets/logo-trinidad.png';
 import showroom from '../assets/showroom.png';
 import sedanRojo from '../assets/sedan-rojo.png';
+import Layout from '../layouts/Layout.astro';
 // Página «Nosotros»: historia, servicios y por qué elegirnos.
-// Provisional: la historia del negocio se completa con los datos reales del dueño.
 ---
 
-<html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Nosotros | Concesionario Trinidad</title>
-	</head>
-	<body class="bg-blanco font-texto leading-relaxed text-gris antialiased">
-		<header class="bg-rojo">
-			<div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-				<a href="/" class="flex items-center gap-3 font-titulo text-xl font-semibold text-blanco sm:text-2xl">
-					<Image
-						src={logoTrinidad}
-						alt="Logotipo de Concesionario Trinidad"
-						width={160}
-						class="h-10 w-auto"
-					/>
-					<span>Concesionario Trinidad</span>
-				</a>
-				<nav aria-label="Principal">
-					<ul class="flex flex-wrap gap-x-6 gap-y-2">
-						<li><a href="/" class="text-blanco hover:text-rojo-claro">Inicio</a></li>
-						<li><a href="/vehiculos" class="text-blanco hover:text-rojo-claro">Vehículos</a></li>
-						<li>
-							<a href="/nosotros" aria-current="page" class="font-semibold text-blanco underline underline-offset-4"
-								>Nosotros</a
-							>
-						</li>
-						<li><a href="/contacto" class="text-blanco hover:text-rojo-claro">Contacto</a></li>
-					</ul>
-				</nav>
-			</div>
-		</header>
-
-		<main class="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 md:space-y-20 md:py-16">
+<Layout title="Nosotros | Concesionario Trinidad"
+	description="Conoce a Concesionario Trinidad: venta de autos nuevos y usados, accesorios y servicio posventa en Trinidad, Beni. Atención directa y acompañamiento después de la compra."
+	pagina="/nosotros">
+	<main class="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 md:space-y-20 md:py-16">
 			<section class="grid gap-8 md:grid-cols-2 md:items-center md:gap-10">
 				<div class="space-y-4">
 					<p class="text-sm font-semibold uppercase tracking-wide text-rojo">Desde hace varios años en Trinidad, Beni</p>
@@ -169,23 +134,4 @@ import sedanRojo from '../assets/sedan-rojo.png';
 				</div>
 			</section>
 		</main>
-
-		<footer class="mt-12 bg-gris-claro py-8 text-gris-medio">
-			<div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 md:flex-row md:items-start md:justify-between md:gap-8 md:px-6">
-				<div class="space-y-1">
-					<p class="font-titulo text-lg font-semibold text-rojo">Concesionario Trinidad</p>
-					<address class="not-italic">
-						Av. Principal, Trinidad, Beni, Bolivia<br />
-						<a href="tel:+59170000000" class="font-semibold text-rojo hover:text-rojo-oscuro"
-							>Llamar al 700 00000</a
-						>
-					</address>
-				</div>
-				<p class="max-w-sm text-sm">
-					Autos nuevos y usados, accesorios y servicio posventa en Trinidad, Beni. Escríbenos por
-					WhatsApp para conocer la disponibilidad.
-				</p>
-			</div>
-		</footer>
-	</body>
-</html>
+</Layout>

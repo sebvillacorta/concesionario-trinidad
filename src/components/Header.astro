@@ -1,0 +1,48 @@
+---
+// La cabecera de todas las páginas. Recibe por props «pagina», la dirección de la
+// página que se está viendo, y marca ese enlace del menú con aria-current="page".
+import { Image } from 'astro:assets';
+import logoTrinidad from '../assets/logo-trinidad.png';
+
+const { pagina } = Astro.props;
+
+const enlaces = [
+	{ href: '/', texto: 'Inicio' },
+	{ href: '/vehiculos', texto: 'Vehículos' },
+	{ href: '/nosotros', texto: 'Nosotros' },
+	{ href: '/contacto', texto: 'Contacto' },
+];
+---
+
+<header class="bg-rojo">
+	<div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+		<a href="/" class="flex items-center gap-3 font-titulo text-xl font-semibold text-blanco sm:text-2xl">
+			<Image
+				src={logoTrinidad}
+				alt="Logotipo de Concesionario Trinidad"
+				width={160}
+				class="h-10 w-auto"
+			/>
+			<span>Concesionario Trinidad</span>
+		</a>
+		<nav aria-label="Principal">
+			<ul class="flex flex-wrap gap-x-6 gap-y-2">
+				{
+					enlaces.map((enlace) => (
+						<li>
+							<a
+								href={enlace.href}
+								aria-current={pagina === enlace.href ? 'page' : undefined}
+								class={pagina === enlace.href
+									? 'font-semibold text-blanco underline underline-offset-4'
+									: 'text-blanco hover:text-rojo-claro'}
+							>
+								{enlace.texto}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+	</div>
+</header>

@@ -1,50 +1,18 @@
 ---
-import '../styles/global.css';
 import { Image } from 'astro:assets';
-import logoTrinidad from '../assets/logo-trinidad.png';
 import showroom from '../assets/showroom.png';
 import sedanRojo from '../assets/sedan-rojo.png';
+import Layout from '../layouts/Layout.astro';
+import TarjetaAuto from '../components/TarjetaAuto.astro';
+import { autos, precioBs } from '../data/autos.js';
 // Catálogo de vehículos y precios.
-// Provisional: reemplaza los vehículos, los años y los precios por los del negocio.
+// Los vehículos salen del archivo de datos src/data/autos.js.
 ---
 
-<html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Vehículos | Concesionario Trinidad</title>
-	</head>
-	<body class="bg-blanco font-texto leading-relaxed text-gris antialiased">
-		<header class="bg-rojo">
-			<div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-				<a href="/" class="flex items-center gap-3 font-titulo text-xl font-semibold text-blanco sm:text-2xl">
-					<Image
-						src={logoTrinidad}
-						alt="Logotipo de Concesionario Trinidad"
-						width={160}
-						class="h-10 w-auto"
-					/>
-					<span>Concesionario Trinidad</span>
-				</a>
-				<nav aria-label="Principal">
-					<ul class="flex flex-wrap gap-x-6 gap-y-2">
-						<li><a href="/" class="text-blanco hover:text-rojo-claro">Inicio</a></li>
-						<li>
-							<a href="/vehiculos" aria-current="page" class="font-semibold text-blanco underline underline-offset-4"
-								>Vehículos</a
-							>
-						</li>
-						<li><a href="/nosotros" class="text-blanco hover:text-rojo-claro">Nosotros</a></li>
-						<li><a href="/contacto" class="text-blanco hover:text-rojo-claro">Contacto</a></li>
-					</ul>
-				</nav>
-			</div>
-		</header>
-
-		<main class="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 md:space-y-16 md:py-16">
+<Layout title="Vehículos | Concesionario Trinidad"
+	description="Catálogo de autos nuevos y usados en Trinidad, Beni, con fotos, años y precios referenciales. Elige tu vehículo y cotízalo por WhatsApp."
+	pagina="/vehiculos">
+	<main class="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 md:space-y-16 md:py-16">
 			<section class="grid gap-8 md:grid-cols-2 md:items-center md:gap-10">
 				<div class="space-y-4">
 					<p class="text-sm font-semibold uppercase tracking-wide text-rojo">Autos nuevos y usados</p>
@@ -86,78 +54,21 @@ import sedanRojo from '../assets/sedan-rojo.png';
 					<p class="text-sm text-gris-medio">Precios referenciales, sujetos a disponibilidad.</p>
 				</div>
 
-				<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-					<article class="flex flex-col overflow-hidden rounded-3xl bg-gris-claro shadow-lg shadow-gris/10">
-						<Image
-							src={sedanRojo}
-							alt="Sedán rojo familiar en exhibición dentro del concesionario"
-							width={640}
-							class="aspect-4/3 w-full object-cover"
-						/>
-						<div class="flex flex-1 flex-col gap-2 p-6">
-							<p class="text-sm font-semibold uppercase tracking-wide text-gris-medio">2020</p>
-							<h3 class="font-titulo text-2xl font-semibold text-rojo">Sedán familiar</h3>
-							<p>Cómodo para la ciudad y para los viajes en familia. Motor económico y buen espacio interior.</p>
-							<p class="mt-auto pt-2 text-xl font-semibold text-gris">Bs 00.000</p>
-							<a href="https://wa.me/59170000000" class="mt-2 font-semibold text-rojo hover:text-rojo-oscuro"
-								>Cotiza por WhatsApp →</a
-							>
-						</div>
-					</article>
-
-					<article class="flex flex-col overflow-hidden rounded-3xl bg-gris-claro shadow-lg shadow-gris/10">
-						<Image
-							src={showroom}
-							alt="Camioneta y otros vehículos en exhibición en el showroom de Trinidad"
-							width={640}
-							class="aspect-4/3 w-full object-cover"
-						/>
-						<div class="flex flex-1 flex-col gap-2 p-6">
-							<p class="text-sm font-semibold uppercase tracking-wide text-gris-medio">2018</p>
-							<h3 class="font-titulo text-2xl font-semibold text-rojo">Camioneta 4x4</h3>
-							<p>Cabina doble y tracción 4x4, preparada para el trabajo y los caminos de la región.</p>
-							<p class="mt-auto pt-2 text-xl font-semibold text-gris">Bs 00.000</p>
-							<a href="https://wa.me/59170000000" class="mt-2 font-semibold text-rojo hover:text-rojo-oscuro"
-								>Cotiza por WhatsApp →</a
-							>
-						</div>
-					</article>
-
-					<article class="flex flex-col overflow-hidden rounded-3xl bg-gris-claro shadow-lg shadow-gris/10">
-						<Image
-							src={sedanRojo}
-							alt="Auto compacto rojo estacionado en el showroom del concesionario"
-							width={640}
-							class="aspect-4/3 w-full object-cover object-right"
-						/>
-						<div class="flex flex-1 flex-col gap-2 p-6">
-							<p class="text-sm font-semibold uppercase tracking-wide text-gris-medio">2021</p>
-							<h3 class="font-titulo text-2xl font-semibold text-rojo">Auto compacto</h3>
-							<p>Económico y fácil de estacionar, ideal para moverte todos los días por la ciudad.</p>
-							<p class="mt-auto pt-2 text-xl font-semibold text-gris">Bs 00.000</p>
-							<a href="https://wa.me/59170000000" class="mt-2 font-semibold text-rojo hover:text-rojo-oscuro"
-								>Cotiza por WhatsApp →</a
-							>
-						</div>
-					</article>
-
-					<article class="flex flex-col overflow-hidden rounded-3xl bg-gris-claro shadow-lg shadow-gris/10">
-						<Image
-							src={showroom}
-							alt="Minivan familiar junto a otros vehículos en el showroom de Trinidad"
-							width={640}
-							class="aspect-4/3 w-full object-cover object-left"
-						/>
-						<div class="flex flex-1 flex-col gap-2 p-6">
-							<p class="text-sm font-semibold uppercase tracking-wide text-gris-medio">2019</p>
-							<h3 class="font-titulo text-2xl font-semibold text-rojo">Minivan familiar</h3>
-							<p>Amplia y cómoda para familias grandes, con asientos para todos y buen espacio de carga.</p>
-							<p class="mt-auto pt-2 text-xl font-semibold text-gris">Bs 00.000</p>
-							<a href="https://wa.me/59170000000" class="mt-2 font-semibold text-rojo hover:text-rojo-oscuro"
-								>Cotiza por WhatsApp →</a
-							>
-						</div>
-					</article>
+				<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+					{
+						autos.map((auto) => (
+							<TarjetaAuto
+								modelo={auto.modelo}
+								tipo={auto.tipo}
+								anio={auto.anio}
+								descripcion={auto.descripcion}
+								precio={precioBs(auto.precio)}
+								foto={auto.foto}
+								alt={auto.alt}
+								foco={auto.foco}
+							/>
+						))
+					}
 				</div>
 			</section>
 
@@ -217,23 +128,4 @@ import sedanRojo from '../assets/sedan-rojo.png';
 				</div>
 			</section>
 		</main>
-
-		<footer class="mt-12 bg-gris-claro py-8 text-gris-medio">
-			<div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 md:flex-row md:items-start md:justify-between md:gap-8 md:px-6">
-				<div class="space-y-1">
-					<p class="font-titulo text-lg font-semibold text-rojo">Concesionario Trinidad</p>
-					<address class="not-italic">
-						Av. Principal, Trinidad, Beni, Bolivia<br />
-						<a href="tel:+59170000000" class="font-semibold text-rojo hover:text-rojo-oscuro"
-							>Llamar al 700 00000</a
-						>
-					</address>
-				</div>
-				<p class="max-w-sm text-sm">
-					Autos nuevos y usados, accesorios y servicio posventa en Trinidad, Beni. Escríbenos por
-					WhatsApp para conocer la disponibilidad.
-				</p>
-			</div>
-		</footer>
-	</body>
-</html>
+</Layout>

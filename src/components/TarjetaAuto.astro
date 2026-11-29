@@ -1,0 +1,28 @@
+---
+// Una tarjeta de vehículo. Recibe sus datos por props, así la misma tarjeta sirve
+// para cualquier auto del catálogo.
+import { Image } from 'astro:assets';
+
+const { modelo, tipo, anio, descripcion, precio, foto, alt, foco = '' } = Astro.props;
+
+// Las tres opciones de encuadre están escritas completas para que Tailwind las vea.
+const claseFoto =
+	foco === 'object-right'
+		? 'aspect-4/3 w-full object-cover object-right'
+		: foco === 'object-left'
+			? 'aspect-4/3 w-full object-cover object-left'
+			: 'aspect-4/3 w-full object-cover';
+---
+
+<article class="flex flex-col overflow-hidden rounded-3xl bg-gris-claro shadow-lg shadow-gris/10">
+	<Image src={foto} alt={alt} width={640} class={claseFoto} />
+	<div class="flex flex-1 flex-col gap-2 p-6">
+		<p class="text-sm font-semibold uppercase tracking-wide text-gris-medio">{tipo} · {anio}</p>
+		<h3 class="font-titulo text-2xl font-semibold text-rojo">{modelo}</h3>
+		<p>{descripcion}</p>
+		<p class="mt-auto pt-2 text-xl font-semibold text-gris">{precio}</p>
+		<a href="https://wa.me/59170000000" class="mt-2 font-semibold text-rojo hover:text-rojo-oscuro"
+			>Cotiza por WhatsApp →</a
+		>
+	</div>
+</article>
